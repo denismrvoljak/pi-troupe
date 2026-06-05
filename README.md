@@ -2,7 +2,7 @@
 
 Pi Troupe is a Pi extension for running LLM-powered simulations: focus groups, surveys, interviews, UX tests, brainstorming sessions, market research sketches, and small persona worlds.
 
-It lets you ask simulated people to review product ideas, roast docs, test landing pages, debate pricing, inspect screenshots, or surface risks before you spend time building the wrong thing.
+It lets you ask simulated people to review product ideas, roast docs, test landing pages, critique ad creative, debate pricing, inspect screenshots, or surface risks before you spend time building the wrong thing.
 
 Features:
 
@@ -40,6 +40,12 @@ From any project with a `README.md`:
 ```
 
 Pi Troupe reads the README, creates a small panel, and returns blunt feedback from simulated developer personas.
+
+You can also pass a public landing page URL. Pi Troupe will fetch page text first, then run a text-only landing page/ad critique:
+
+```text
+/troupe https://shoppingboost.io/
+```
 
 Useful follow-ups:
 
@@ -79,9 +85,44 @@ Typical findings:
 
 Full sample: [examples/roast-my-readme.sample.md](examples/roast-my-readme.sample.md).
 
+## Example: landing page URL review
+
+Pass a public URL directly:
+
+```text
+/troupe https://shoppingboost.io/
+```
+
+Pi Troupe fetches the page text, extracts the title, meta description, headings, CTA/link text, and readable body copy, then runs a landing-page/ad critique on that content.
+
+Example output:
+
+```md
+## Bottom line
+- The page has a strong profit-focused promise, but the hero should explain the product mechanism faster.
+- “Free Analysis” is a good low-friction CTA; make the expected output of that analysis more concrete.
+- The page has many strong features, but buyers may need a simpler before/after story before reading plan details.
+
+## What matters
+- Performance marketers will care about margin, inventory, and wasted-spend claims.
+- Skeptical buyers will ask for proof: case studies, data source requirements, and implementation effort.
+- Pricing/plan sections should connect each tier to a clear company stage or ad-spend level.
+
+## Try next
+1. Add a one-sentence “how it works” line under the hero.
+2. Show a sample free diagnostic result before asking users to run it.
+3. Tie each plan to a concrete buyer profile and expected outcome.
+
+## Caveat
+Synthetic simulation, useful for ideation, not proof.
+```
+
+URL review is text-first today. For visual hierarchy or first-click critique, provide a screenshot path with the request.
+
 ## What you can simulate
 
 - README or docs roast
+- landing page URL review
 - landing page focus group
 - pricing survey
 - ad creative test
@@ -153,7 +194,7 @@ Default boundary:
 - Child simulations run as `pi -p --no-tools --no-session`.
 - Personas cannot execute tools in child runs.
 - Logs are local by default under `~/.pi/troupe/...`.
-- Prompt content, pasted text, and attached images may be sent to your configured Pi model/provider.
+- Prompt content, fetched URL text, pasted text, and attached images may be sent to your configured Pi model/provider.
 - Run artifacts are written locally under the log directory.
 - Outputs are hypotheses, not evidence.
 - Avoid sending secrets or private user data unless your configured provider/model is appropriate for that data.
@@ -180,40 +221,6 @@ Override root:
 
 ```bash
 PI_TROUPE_DIR=/tmp/pi-troupe pi
-```
-
-## Tool API
-
-```ts
-{
-  scenario: string;
-  kind?: "world" | "focus_group" | "interview" | "survey" | "brainstorm" | "validation" | "story" | "market_research" | "software_testing";
-  objective?: string;
-  world?: string;
-  personas?: Array<{
-    name: string;
-    role?: string;
-    background?: string;
-    traits?: string[];
-    goals?: string[];
-    constraints?: string[];
-  }>;
-  rounds?: number;              // clamped 1-12
-  sampleSize?: number;          // survey respondents, clamped 1-500
-  segments?: string[];
-  surveyQuestions?: string[];
-  interviewQuestions?: string[];
-  stimuli?: string[];
-  successCriteria?: string[];
-  imagePaths?: string[];         // screenshot/ad/UI image paths
-  exportResponses?: boolean;
-  datasetMode?: "summary" | "full";
-  batchSize?: number;
-  model?: string;               // e.g. "sonnet:high"
-  thinking?: "off" | "minimal" | "low" | "medium" | "high" | "xhigh";
-  outputPath?: string;
-  logDir?: string;
-}
 ```
 
 ## Development

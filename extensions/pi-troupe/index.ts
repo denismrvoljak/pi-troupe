@@ -14,6 +14,7 @@ import { buildSimulationPrompt, normalizeRounds, normalizeSampleSize } from "../
 import { buildShareCard } from "../../src/share.ts";
 import { buildStarterRequest, exportLabel, getStarter, listStarters, type ExportDefault } from "../../src/starters.ts";
 import { buildDemoRequest, listTemplates } from "../../src/templates.ts";
+import { buildUrlSimulationRequest, extractUrls, ingestUrl } from "../../src/url-ingestion.ts";
 import { runPiPrint } from "../../src/runner.ts";
 import type { InputArtifact, SimulationKind, SimulationResult, SimulationSpec } from "../../src/types.ts";
 
@@ -390,6 +391,7 @@ async function showShareCard(args: string, ctx: ExtensionCommandContext): Promis
 
 async function handleTroupeCommand(pi: ExtensionAPI, args: string, ctx: ExtensionCommandContext): Promise<void> {
   const text = args.trim();
+  const urlCommandText = text.startsWith("url ") ? text.replace(/^url\s+/, "").trim() : undefined;
   if (text === "status" || text === "runs") {
     await showRuns(ctx);
     return;
@@ -423,6 +425,26 @@ async function handleTroupeCommand(pi: ExtensionAPI, args: string, ctx: Extensio
     return;
   }
   if (text) {
+    const urls = extractUrls(urlCommandText ?? text);
+    if (urls.length) {
+      const url = urls[0];
+      const status = `Fetching ${url} before simulation...`;
+      if (ctx.hasUI) ctx.ui.notify(status, "info");
+      else console.log(status);
+      try {
+        const page = await ingestUrl(url, { signal: ctx.signal });
+        const request = buildUrlSimulationRequest(text, page);
+        const message = page.warning ? `Fetched ${url}, but extraction was thin; running text-only review.` : `Fetched ${url}; running text-only landing page review.`;
+        if (ctx.hasUI) ctx.ui.notify(message, page.warning ? "warning" : "info");
+        else console.log(message);
+        pi.sendUserMessage(buildNaturalLanguageToolRequest("market_research", request));
+      } catch (error) {
+        const message = `Could not fetch ${url}: ${error instanceof Error ? error.message : String(error)}\nPaste the page text or provide a screenshot path, and Pi Troupe can review that instead.`;
+        if (ctx.hasUI) ctx.ui.notify(message, "warning");
+        else console.log(message);
+      }
+      return;
+    }
     pi.sendUserMessage(buildNaturalLanguageToolRequest(undefined, text));
     return;
   }
