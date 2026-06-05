@@ -1,30 +1,28 @@
 # Pi Troupe
 
-**Run TinyTroupe-style user simulations inside Pi — focus groups, surveys, interviews, brainstorming, UX tests, and shareable reports using your existing Pi model setup.**
+Pi Troupe is a Pi extension for running LLM-powered simulations: focus groups, surveys, interviews, UX tests, brainstorming sessions, market research sketches, and small persona worlds.
 
-```text
-/troupe demo roast-my-readme
-```
+It lets you ask simulated people to review product ideas, roast docs, test landing pages, debate pricing, inspect screenshots, or surface risks before you spend time building the wrong thing.
 
-Pi Troupe turns a vague product question into synthetic personas, a small simulated world, a traceable transcript, findings, tensions, and next steps. It is built for developer-tool builders who want fast hypothesis generation without wiring separate TinyTroupe/OpenAI credentials.
+Features:
 
-> Synthetic hypotheses, not real user research. Use Pi Troupe to think better and design real experiments, not to replace real users.
+- guided `/troupe` setup for common simulation types
+- ready-made demos like `roast-my-readme`, pricing surveys, ad tests, and onboarding UX tests
+- explicit personas with roles, goals, traits, and constraints
+- local run artifacts: prompt, report, event log, manifest, CSV, JSONL
+- survey batching with response exports
+- visual inputs through screenshot/image paths
+- share cards for posting results without leaking local paths
 
-## 30-second quickstart
+Pi Troupe is inspired by [Microsoft TinyTroupe](https://github.com/microsoft/TinyTroupe). TinyTroupe showed how useful LLM personas and small worlds can be. Pi Troupe is not a fork or wrapper; it brings the pattern into Pi so you can use your existing Pi model subscription/config instead of wiring separate API-token simulations.
+
+> Synthetic feedback, not real research. Use it to find blind spots, draft hypotheses, and design better real user tests.
+
+## Setup
 
 ```bash
 pi install npm:pi-troupe
 pi
-```
-
-Then run:
-
-```text
-/troupe demo roast-my-readme
-/troupe templates
-/troupe status
-/troupe logs
-/troupe share
 ```
 
 Local development install:
@@ -33,22 +31,107 @@ Local development install:
 pi install /Users/denis/programming_personal/pi-troupe
 ```
 
-## What makes it different?
+## Quickstart: roast your README
 
-- **Pi-native**: child `pi -p` runs use your active Pi provider/model/subscription.
-- **No tool leakage**: simulation children run with `--no-tools --no-session`.
-- **Auditable**: each run writes prompt, event log, state, report, and run index.
-- **Guided**: `/troupe` starts with clear simulation areas, descriptions, smart defaults, optional customization, and explicit artifact choices.
-- **Dataset exports**: every run writes `responses.csv` and `responses.jsonl` for simulated response rows.
-- **Honest survey progress**: full-export surveys run in batches and log `completed/total` persisted responses.
-- **Visual evals**: pass screenshot/ad/UI image paths through `imagePaths` for vision-capable Pi models.
-- **Shareable**: `/troupe share` generates compact social/report copy without exposing local paths.
-- **Viral demos**: built-in templates like “roast my README,” ad creative tests, screenshot UX tests, and Product Hunt launch roasts.
+From any project with a `README.md`:
+
+```text
+/troupe demo roast-my-readme
+```
+
+Pi Troupe reads the README, creates a small panel, and returns blunt feedback from simulated developer personas.
+
+Useful follow-ups:
+
+```text
+/troupe templates
+/troupe status
+/troupe logs
+/troupe share
+```
+
+## Example: README roast
+
+Pi Troupe can read your current `README.md`, create a small panel, and return blunt feedback.
+
+```text
+/troupe demo roast-my-readme
+```
+
+Example output from a roast run:
+
+```md
+Impatient Hacker: “I get it fast: simulated people roast my stuff before I waste time. That is useful. But show me one command, one output snippet, one ‘ouch, that helped’ example immediately.”
+
+Skeptical Engineer: “The value proposition is clear enough, but the trust model is thin. For a simulation tool, data handling is not a footnote.”
+
+Indie Builder: “This is aimed at me. Landing pages, pricing, docs, onboarding tests — that is exactly the pre-build feedback loop I want.”
+
+OSS Maintainer: “The Pi subscription/config angle is the biggest differentiator. Make it a headline: no separate API-token plumbing, model config reuse, Pi-native install and commands.”
+```
+
+Typical findings:
+
+- Core idea is understandable: LLM-powered simulated personas for feedback before real research.
+- Strongest line: “surface risks before you spend time building the wrong thing.”
+- Pi subscription/config benefit matters; do not bury it.
+- Safety is good, but say what leaves your machine and where artifacts are written.
+
+Full sample: [examples/roast-my-readme.sample.md](examples/roast-my-readme.sample.md).
+
+## What you can simulate
+
+- README or docs roast
+- landing page focus group
+- pricing survey
+- ad creative test
+- screenshot usability test
+- Product Hunt launch roast
+- feature prioritization debate
+- onboarding UX test
+- custom interview, survey, brainstorm, or small world
+
+## Why use this instead of plain chat?
+
+- **Personas stay explicit**: roles, goals, fears, constraints.
+- **Disagreement is expected**: panel members push against each other.
+- **Runs are logged**: prompt, events, report, manifest, exports.
+- **Pi-native**: child `pi -p` runs use your configured provider/model.
+- **Safer boundary**: child simulations run with `--no-tools --no-session`.
+- **Shareable**: `/troupe share` creates compact copy without local paths.
+
+## Relation to Microsoft TinyTroupe
+
+[Microsoft TinyTroupe](https://github.com/microsoft/TinyTroupe) explores LLM-powered personas living in simulated worlds.
+
+Pi Troupe borrows that mental model, but focuses on Pi workflows:
+
+| Microsoft TinyTroupe | Pi Troupe |
+| --- | --- |
+| Python simulation framework | Pi extension/package |
+| Rich agents and worlds | Developer-facing focus groups, surveys, roasts |
+| Separate setup/API wiring | Uses your active Pi model setup |
+| General simulation toolkit | Fast product/docs/UX critique inside Pi |
+
+Pi Troupe is independent and not affiliated with Microsoft.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `/troupe` | guided TUI flow |
+| `/troupe <request>` | natural-language simulation |
+| `/troupe demo [id]` | run bundled template |
+| `/troupe templates` | list templates |
+| `/troupe status` | list recent runs |
+| `/troupe logs [id]` | inspect state/events/report |
+| `/troupe share [id]` | generate share card |
+| `/troupe export [csv\|jsonl] [id]` | print response export |
 
 ## Demo templates
 
 ```text
-/troupe demo roast-my-readme          # auto-ingests current README.md when present
+/troupe demo roast-my-readme
 /troupe demo pricing-survey
 /troupe demo ad-creative-test
 /troupe demo screenshot-usability-test
@@ -59,49 +142,45 @@ pi install /Users/denis/programming_personal/pi-troupe
 /troupe demo onboarding-ux-test
 ```
 
-See [docs/RECIPES.md](docs/RECIPES.md).
+More recipes: [docs/RECIPES.md](docs/RECIPES.md).
 
-## Example output
+## Safety and limits
 
-See [examples/roast-my-readme.sample.md](examples/roast-my-readme.sample.md).
+Pi Troupe generates synthetic feedback from LLM personas. It does **not** replace interviews, usability tests, security review, analytics, or market research.
 
-Short version:
+Default boundary:
 
-```md
-# Sample: Roast my README
+- Child simulations run as `pi -p --no-tools --no-session`.
+- Personas cannot execute tools in child runs.
+- Logs are local by default under `~/.pi/troupe/...`.
+- Prompt content, pasted text, and attached images may be sent to your configured Pi model/provider.
+- Run artifacts are written locally under the log directory.
+- Outputs are hypotheses, not evidence.
+- Avoid sending secrets or private user data unless your configured provider/model is appropriate for that data.
 
-- Above-the-fold demo matters more than architecture explanation.
-- Users need one command plus visible output before they trust the project.
-- Responsible framing increases credibility: “synthetic hypothesis generator,” not “real research.”
+Read [docs/SAFETY.md](docs/SAFETY.md) and [docs/EVALS.md](docs/EVALS.md).
 
-Impatient Hacker: “If I do not see a GIF and one command in ten seconds, I am gone.”
-Skeptical Engineer: “Show prompt, model, logs, and limitations.”
+## Artifacts
+
+Each run writes:
+
+```text
+~/.pi/troupe/<project-slug>/runs/<run-id>/
+  state.json
+  events.jsonl
+  prompt.md
+  report.md
+  manifest.json
+  responses.csv
+  responses.jsonl
+  survey-manifest.json
 ```
 
-## Commands
+Override root:
 
-| Command | Purpose |
-| --- | --- |
-| `/troupe` | guided TUI flow with clear simulation areas, smart defaults, export + image decisions |
-| `/troupe <request>` | natural-language simulation |
-| `/troupe demo [id]` | run bundled template |
-| `/troupe templates` | list templates |
-| `/troupe status` | list recent runs |
-| `/troupe logs [id]` | inspect state/events/report |
-| `/troupe share [id]` | generate share card |
-| `/troupe export [csv\|jsonl] [id]` | print response dataset export |
-
-## Simulation kinds
-
-- `world`
-- `focus_group`
-- `interview`
-- `survey`
-- `brainstorm`
-- `validation`
-- `story`
-- `market_research`
-- `software_testing`
+```bash
+PI_TROUPE_DIR=/tmp/pi-troupe pi
+```
 
 ## Tool API
 
@@ -120,59 +199,22 @@ Skeptical Engineer: “Show prompt, model, logs, and limitations.”
     constraints?: string[];
   }>;
   rounds?: number;              // clamped 1-12
-  sampleSize?: number;          // survey synthetic respondents, clamped 1-500
+  sampleSize?: number;          // survey respondents, clamped 1-500
   segments?: string[];
   surveyQuestions?: string[];
   interviewQuestions?: string[];
   stimuli?: string[];
   successCriteria?: string[];
-  imagePaths?: string[];         // screenshot/ad/UI image paths, attached to child Pi
-  exportResponses?: boolean;     // force full responseRows where feasible
+  imagePaths?: string[];         // screenshot/ad/UI image paths
+  exportResponses?: boolean;
   datasetMode?: "summary" | "full";
-  batchSize?: number;            // survey progress batch size; auto 10 or 25
+  batchSize?: number;
   model?: string;               // e.g. "sonnet:high"
   thinking?: "off" | "minimal" | "low" | "medium" | "high" | "xhigh";
   outputPath?: string;
   logDir?: string;
 }
 ```
-
-## Observability
-
-Default root:
-
-```text
-~/.pi/troupe/<project-slug>/runs/<run-id>/
-  state.json      # status, scenario, kind, timestamps
-  events.jsonl    # child process events, stdout/stderr previews, lifecycle
-  prompt.md       # exact prompt sent to child Pi
-  report.md       # markdown report without machine JSON
-  manifest.json   # model/settings/input artifact hashes
-  responses.csv   # simulated response rows
-  responses.jsonl # same rows, machine-friendly
-  survey-manifest.json # batch statuses and completed response count for full-export surveys
-~/.pi/troupe/<project-slug>/runs/index.json
-```
-
-Override:
-
-```bash
-PI_TROUPE_DIR=/tmp/pi-troupe pi
-```
-
-Or pass `logDir` in `troupe_simulate`.
-
-## Safety
-
-Read [docs/SAFETY.md](docs/SAFETY.md) and [docs/EVALS.md](docs/EVALS.md).
-
-Key points:
-
-- Output is synthetic.
-- Child simulations use `--no-tools`.
-- Prompt data goes to your configured Pi model/provider.
-- Logs are local by default.
-- Validate important findings with real users/data.
 
 ## Development
 
@@ -182,21 +224,13 @@ npm run check
 npm run pack:smoke
 ```
 
-## Release checklist
+## Release
 
 ```bash
 npm run check
 npm run pack:smoke
 npm publish --access public
 ```
-
-Recommended before public launch:
-
-- add real GIF/screenshot from terminal run
-- set GitHub social preview from `assets/pi-troupe-social.svg` converted to PNG 1280×640
-- push GitHub repo with CI enabled
-- run manual smoke from [docs/EVALS.md](docs/EVALS.md)
-- publish `0.2.0` after smoke testing installed package
 
 ## License
 

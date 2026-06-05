@@ -143,7 +143,24 @@ async function runBatchedSurvey(spec: SimulationSpec, cwd: string, logger: Await
   }
 
   const rows = mergeBatchRows(batchRows);
-  const markdown = [`# Batched survey complete`, ``, `Synthetic responses persisted: ${rows.length}/${sampleSize}.`, ``, `## Findings`, ...findings.slice(0, 12).map((finding) => `- ${finding}`), ``, `Inspect \`responses.csv\`, \`responses.jsonl\`, and \`survey-manifest.json\`.`].join("\n");
+  const uniqueFindings = Array.from(new Set(findings.map((finding) => finding.trim()).filter(Boolean))).slice(0, 6);
+  const markdown = [
+    `## Bottom line`,
+    `- Synthetic survey complete: ${rows.length}/${sampleSize} responses persisted.`,
+    ...(uniqueFindings.length ? uniqueFindings.slice(0, 3).map((finding) => `- ${finding}`) : [`- Review the exported rows for patterns before making product decisions.`]),
+    ``,
+    `## What matters`,
+    ...uniqueFindings.slice(3, 6).map((finding) => `- ${finding}`),
+    ...(uniqueFindings.length <= 3 ? [`- Full response rows are available for deeper sorting and filtering.`] : []),
+    ``,
+    `## Try next`,
+    `1. Open \`responses.csv\` to inspect respondent-level answers.`,
+    `2. Check \`survey-manifest.json\` if you need batch/progress details.`,
+    `3. Validate the strongest signals with real users or usage data.`,
+    ``,
+    `## Caveat`,
+    `Synthetic simulation, useful for ideation, not proof.`,
+  ].join("\n");
   const result: SimulationResult = {
     scenario: spec.scenario,
     kind: "survey",
@@ -154,7 +171,7 @@ async function runBatchedSurvey(spec: SimulationSpec, cwd: string, logger: Await
     transcript: [],
     responseRows: rows,
     inputArtifacts: imageArtifacts,
-    findings: findings.slice(0, 12),
+    findings: uniqueFindings,
     tensions: [],
     opportunities: [],
     recommendedNextSteps: ["Inspect responses.csv", "Validate strongest hypotheses with real users"],

@@ -159,8 +159,25 @@ Run rules:
 - For visual/ad/UI evaluation, score clarity, hierarchy, trust, CTA, likely first click, objections, and recommendation.
 - Do not use external tools. Simulate internally.
 
+Human report style:
+- Write for skim-first terminal reading.
+- Start with the answer, not methodology.
+- Use short plain headings and concrete bullets.
+- Prefer verbs over abstract nouns.
+- Avoid consultant/research theater and academic framing unless the user explicitly asked for it.
+- Keep the synthetic caveat to one direct sentence.
+- Omit long transcript by default; include only 3-6 short persona quotes when they add color.
+- Avoid repeating the same finding in different words.
+- Make next steps specific enough to act on.
+
 Output format:
-1. Markdown report with sections: Setup, Assumptions, Method, Transcript or Response Summary, Findings, Tensions, Opportunities, Recommended next steps, Limitations.
+1. Markdown report with these sections, in this order: Bottom line, What matters, Persona reactions, Tradeoffs, Try next, Caveat.
+   - Bottom line: 1-3 bullets with the answer.
+   - What matters: deduplicated key insights and objections.
+   - Persona reactions: optional short quotes or respondent summary. Keep it brief.
+   - Tradeoffs: only real disagreements or decision tensions. Omit if none.
+   - Try next: concrete actions.
+   - Caveat: one sentence: synthetic simulation, useful for ideation, not proof.
 2. Then final machine-readable JSON inside markers exactly:
 BEGIN_PI_TROUPE_JSON
 {

@@ -1,32 +1,53 @@
 # Sample: Roast my README
 
-> Synthetic hypotheses, not real user research.
+Synthetic focus group for Pi Troupe README. Not real user research.
 
-## Setup
+## Panel
 
-Pi Troupe ran `roast-my-readme`: a focus group where impatient AI users, skeptical engineers, product operators, and OSS maintainers critique a developer-tool README.
+- **Impatient Hacker** — AI power user, demo-driven, direct.
+- **Skeptical Engineer** — security-minded developer, wants boundaries and data-flow clarity.
+- **Indie Builder** — solo product builder, wants fast landing-page/pricing/docs feedback.
+- **OSS Maintainer** — docs/package maintainer, wants provenance and ecosystem fit.
 
-## Top findings
+## Transcript excerpt
 
-- Above-the-fold demo matters more than architecture explanation.
-- Users need one command plus visible output before they trust the project.
-- Responsible framing increases credibility: “synthetic hypothesis generator,” not “real research.”
-- Maintainers look for tests, CI, examples, issue templates, and release hygiene before starring.
+**Moderator:** “You read the README. What do you think Pi Troupe does?”
 
-## Best quotes
+**Impatient Hacker:** “I get it fast: simulated people roast my stuff before I waste time. That is useful. But the README buries the dopamine. Show me one command, one output snippet, one ‘ouch, that helped’ example immediately.”
 
-**Impatient Hacker:** “If I do not see a GIF and one command in ten seconds, I am gone.”
+**Skeptical Engineer:** “The value proposition is clear enough, but the trust model is thin. You say local artifacts exist, but not what is sent to the model, where images go, or how logs can be cleaned. For a simulation tool, data handling is not a footnote.”
 
-**Skeptical Engineer:** “Show prompt, model, logs, and limitations. Otherwise this is a black box inventing confidence.”
+**Indie Builder:** “This is aimed at me. Landing pages, pricing, docs, onboarding tests — that is exactly the pre-build feedback loop I want. The phrase ‘before you spend time building the wrong thing’ lands well.”
 
-**Product Operator:** “Give me a guided workflow and recommended next experiments. Do not dump JSON at me.”
+**OSS Maintainer:** “The TinyTroupe comparison helps, but it needs sharper boundaries. Is Pi Troupe a port, wrapper, alternative, or Pi-native workflow inspired by the same pattern?”
 
-**OSS Maintainer:** “Polished demo plus CI badge gets my attention. Empty repo theatrics do not.”
+**Moderator:** “Would you install it? What blocks you?”
 
-## Recommended next steps
+**Impatient Hacker:** “`pi install npm:pi-troupe; pi` is admirably short. But I want proof before setup. Put sample output near the quickstart.”
 
-1. Put a 30-second demo first in README.
-2. Add `/troupe demo roast-my-readme` quickstart.
-3. Commit sample output and trace explanation.
-4. Add safety/limitations section.
-5. Add CI, changelog, issue templates, and screenshots.
+**Skeptical Engineer:** “I would not run it on private docs until safety is explicit. Add ‘what leaves your machine,’ ‘where artifacts are written,’ and ‘how to avoid secrets.’”
+
+**Indie Builder:** “The feature list is strong, especially share cards and survey exports. But I need examples by job: test pricing page, compare ads, roast README.”
+
+**OSS Maintainer:** “The Pi subscription/config angle is the biggest differentiator. Make it a headline: no separate API-token plumbing, model config reuse, Pi-native install and commands.”
+
+## Findings
+
+- Core idea is understandable: LLM-powered simulated personas for feedback before real research.
+- Strongest line: “surface risks before you spend time building the wrong thing.”
+- Install command is concise, but quickstart needs visible payoff.
+- Feature list is credible, but examples should be grouped by workflow.
+- TinyTroupe relationship is useful, but should say “inspired by,” not fork/wrapper.
+- Pi subscription/config benefit matters; do not bury it.
+- Safety disclaimer is good, but operational privacy details need more prominence.
+
+## Recommended README changes
+
+- Add sample output from `roast-my-readme` near the quickstart.
+- Promote Pi-native advantage: existing Pi models/config/subscription.
+- Add privacy/safety box: inputs, outputs, artifacts, model calls, local paths.
+- Reframe features around workflows: docs, pricing, ads, onboarding, surveys.
+
+## Limitations
+
+Synthetic panel. Useful for critique and hypothesis generation, not evidence of real user behavior.

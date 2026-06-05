@@ -21,6 +21,8 @@ test("buildSimulationPrompt includes persona details and JSON contract", () => {
   assert.match(prompt, /New extension adoption/);
   assert.match(prompt, /Persona 1: Ada/);
   assert.match(prompt, /Run exactly 2 rounds/);
+  assert.match(prompt, /Bottom line, What matters, Persona reactions, Tradeoffs, Try next, Caveat/);
+  assert.match(prompt, /Write for skim-first terminal reading/);
   assert.match(prompt, /BEGIN_PI_TROUPE_JSON/);
 });
 
