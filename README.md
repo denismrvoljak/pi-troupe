@@ -85,7 +85,7 @@ Typical findings:
 
 Full sample: [examples/roast-my-readme.sample.md](examples/roast-my-readme.sample.md).
 
-## Example: landing page URL review
+## Try a landing page URL
 
 Pass a public URL directly:
 
@@ -95,29 +95,17 @@ Pass a public URL directly:
 
 Pi Troupe fetches the page text, extracts the title, meta description, headings, CTA/link text, and readable body copy, then runs a landing-page/ad critique on that content.
 
-Example output:
+Good things to try:
 
-```md
-## Bottom line
-- The page explains the category, but the hero should say who it is for and what outcome they get faster.
-- The primary CTA is visible, but users need more proof before they click.
-- The offer sounds useful; the page needs a clearer before/after story.
+- `/troupe https://your-landing-page.com/` — broad landing page critique
+- `/troupe review this pricing page: https://your-site.com/pricing` — pricing clarity and objections
+- `/troupe test this ad landing page for skeptical buyers: https://your-site.com/` — audience-specific critique
+- `/troupe compare the CTA and trust signals on https://your-site.com/` — focused copy review
 
-## What matters
-- Buyers want to know the exact problem solved, setup effort, and expected result.
-- Skeptical users will look for proof: screenshots, case studies, testimonials, security, and pricing.
-- If the product has multiple plans or features, connect each one to a concrete user type.
+URL review fetches page content automatically. For visual critique, Pi Troupe can use screenshots too:
 
-## Try next
-1. Add a one-sentence “how it works” line under the hero.
-2. Show one concrete example of the result users get.
-3. Make the CTA promise specific: what happens after the click?
-
-## Caveat
-Synthetic simulation, useful for ideation, not proof.
-```
-
-URL review is text-first today. For visual hierarchy or first-click critique, provide a screenshot path with the request.
+- If your Pi workflow has the separate Playwright browser tool available, it can capture a screenshot and pass it to Pi Troupe.
+- If not, provide a local screenshot path yourself, for example: `/troupe review this landing page screenshot: ./homepage.png`.
 
 ## What you can simulate
 
