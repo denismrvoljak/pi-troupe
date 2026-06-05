@@ -44,7 +44,7 @@ Pi Troupe reads the README, creates a small panel, and returns blunt feedback fr
 You can also pass a public landing page URL. Pi Troupe will fetch page text first, then run a text-only landing page/ad critique:
 
 ```text
-/troupe https://shoppingboost.io/
+/troupe https://example.com/
 ```
 
 Useful follow-ups:
@@ -90,7 +90,7 @@ Full sample: [examples/roast-my-readme.sample.md](examples/roast-my-readme.sampl
 Pass a public URL directly:
 
 ```text
-/troupe https://shoppingboost.io/
+/troupe https://your-landing-page.com/
 ```
 
 Pi Troupe fetches the page text, extracts the title, meta description, headings, CTA/link text, and readable body copy, then runs a landing-page/ad critique on that content.
@@ -99,19 +99,19 @@ Example output:
 
 ```md
 ## Bottom line
-- The page has a strong profit-focused promise, but the hero should explain the product mechanism faster.
-- “Free Analysis” is a good low-friction CTA; make the expected output of that analysis more concrete.
-- The page has many strong features, but buyers may need a simpler before/after story before reading plan details.
+- The page explains the category, but the hero should say who it is for and what outcome they get faster.
+- The primary CTA is visible, but users need more proof before they click.
+- The offer sounds useful; the page needs a clearer before/after story.
 
 ## What matters
-- Performance marketers will care about margin, inventory, and wasted-spend claims.
-- Skeptical buyers will ask for proof: case studies, data source requirements, and implementation effort.
-- Pricing/plan sections should connect each tier to a clear company stage or ad-spend level.
+- Buyers want to know the exact problem solved, setup effort, and expected result.
+- Skeptical users will look for proof: screenshots, case studies, testimonials, security, and pricing.
+- If the product has multiple plans or features, connect each one to a concrete user type.
 
 ## Try next
 1. Add a one-sentence “how it works” line under the hero.
-2. Show a sample free diagnostic result before asking users to run it.
-3. Tie each plan to a concrete buyer profile and expected outcome.
+2. Show one concrete example of the result users get.
+3. Make the CTA promise specific: what happens after the click?
 
 ## Caveat
 Synthetic simulation, useful for ideation, not proof.
